@@ -1,0 +1,17 @@
+[Unit]
+Description=Dummy Background Service
+Documentation=https://github.com/dsalazarCazanhas
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/artorias/service
+ExecStart=/home/artorias/service/.venv/bin/python3 /home/artorias/service/script.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
